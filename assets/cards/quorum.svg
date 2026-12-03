@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" role="img" aria-labelledby="t d">
+  <title id="t">Quorum</title>
+  <desc id="d">Distributed document intelligence: upload PDFs, audit AI extractions, and ask questions with RAG. Async OCR + extraction on RabbitMQ workers. Multi-agent consensus audit; weak results go to humans. Semantic search on ChromaDB, answers streamed via SSE. Stack: FastAPI, Next.js, RabbitMQ, PostgreSQL, ChromaDB, Redis.</desc>
+  <defs>
+    <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#58a6ff" stop-opacity="0.22"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></radialGradient>
+    <clipPath id="clip"><rect width="600" height="340" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace; }
+    .in { opacity: 0; animation: in 0.7s ease-out forwards; }
+    .i2 { animation-delay: 0.12s; } .i3 { animation-delay: 0.24s; } .i4 { animation-delay: 0.36s; } .i5 { animation-delay: 0.48s; }
+    @keyframes in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+    .live { animation: live 1.6s ease-in-out infinite; }
+    @keyframes live { 50% { opacity: 0.3; } }
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="600" height="340" fill="#0d1117"/>
+    <circle cx="560" cy="30" r="220" fill="url(#glow)"/>
+    <rect width="600" height="5" fill="url(#bar)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="599" height="339" rx="18" fill="none" stroke="#30363d"/>
+  <text class="mono in" x="32" y="46" font-size="12.5" letter-spacing="1.5" fill="#58a6ff">01 · FLAGSHIP · DOCUMENT AI</text>
+  <text class="sans in i2" x="30" y="92" font-size="36" font-weight="800" fill="#f0f6fc">Quorum</text>
+  <g class="sans">
+    <rect x="496" y="26" width="74" height="28" rx="14" fill="#0f2a17" stroke="#238636"/>
+    <circle class="live" cx="514" cy="40" r="4.5" fill="#3fb950"/>
+    <text x="526" y="45" font-size="13" font-weight="700" fill="#3fb950">LIVE</text>
+  </g>
+  <text class="sans in i3" x="32" y="124" font-size="17.5" fill="#8b949e">Distributed document intelligence: upload PDFs,</text>
+  <text class="sans in i3" x="32" y="148" font-size="17.5" fill="#8b949e">audit AI extractions, and ask questions with RAG.</text>
+  <g class="in i4"><path d="M34 179 l5 5 l9 -10" fill="none" stroke="#58a6ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text class="sans" x="58" y="188" font-size="16.5" fill="#c9d1d9">Async OCR + extraction on RabbitMQ workers</text></g>
+  <g class="in i4"><path d="M34 209 l5 5 l9 -10" fill="none" stroke="#58a6ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text class="sans" x="58" y="218" font-size="16.5" fill="#c9d1d9">Multi-agent consensus audit; weak results go to humans</text></g>
+  <g class="in i4"><path d="M34 239 l5 5 l9 -10" fill="none" stroke="#58a6ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text class="sans" x="58" y="248" font-size="16.5" fill="#c9d1d9">Semantic search on ChromaDB, answers streamed via SSE</text></g>
+  <g class="mono in i5" font-size="13" fill="#c9d1d9"><rect x="32" y="290" width="78" height="28" rx="8" fill="#161b22" stroke="#30363d"/><text x="71" y="309" text-anchor="middle">FastAPI</text><rect x="118" y="290" width="78" height="28" rx="8" fill="#161b22" stroke="#30363d"/><text x="156" y="309" text-anchor="middle">Next.js</text><rect x="203" y="290" width="85" height="28" rx="8" fill="#161b22" stroke="#30363d"/><text x="246" y="309" text-anchor="middle">RabbitMQ</text><rect x="296" y="290" width="101" height="28" rx="8" fill="#161b22" stroke="#30363d"/><text x="347" y="309" text-anchor="middle">PostgreSQL</text><rect x="406" y="290" width="85" height="28" rx="8" fill="#161b22" stroke="#30363d"/><text x="448" y="309" text-anchor="middle">ChromaDB</text><rect x="499" y="290" width="62" height="28" rx="8" fill="#161b22" stroke="#30363d"/><text x="530" y="309" text-anchor="middle">Redis</text></g>
+</svg>

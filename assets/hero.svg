@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">Aaditya Uniyal — AI Engineer</title>
+  <desc id="desc">AI Engineer building agentic LLM systems, distributed event-driven backends and multi-cloud infrastructure. B.Tech CSE at Graphic Era University, GDG on Campus GEU Lead.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f17"/>
+      <stop offset="1" stop-color="#111a2b"/>
+    </linearGradient>
+    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#79c0ff"/>
+      <stop offset="1" stop-color="#d2a8ff"/>
+    </linearGradient>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#1f6feb" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#1f6feb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple">
+      <stop offset="0" stop-color="#8957e5" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#8957e5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="380" rx="22"/></clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace; }
+    .blob1 { animation: drift1 14s ease-in-out infinite alternate; }
+    .blob2 { animation: drift2 17s ease-in-out infinite alternate; }
+    @keyframes drift1 { from { transform: translate(0, 0); } to { transform: translate(-70px, 40px); } }
+    @keyframes drift2 { from { transform: translate(0, 0); } to { transform: translate(80px, -30px); } }
+
+    .rise { opacity: 0; animation: rise 0.9s ease-out forwards; }
+    .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.35s; } .d3 { animation-delay: 0.6s; } .d4 { animation-delay: 0.85s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .role { opacity: 0; animation: cycle 12s infinite; }
+    .r2 { animation-delay: 4s; } .r3 { animation-delay: 8s; }
+    @keyframes cycle {
+      0% { opacity: 0; transform: translateY(8px); }
+      4%, 30% { opacity: 1; transform: translateY(0); }
+      34%, 100% { opacity: 0; transform: translateY(-8px); }
+    }
+    .cursor { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .flow { stroke-dasharray: 6 9; animation: flow 1.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -30; } }
+    .node { animation: pulse 3.6s ease-in-out infinite; }
+    .n2 { animation-delay: 0.6s; } .n3 { animation-delay: 1.2s; } .n4 { animation-delay: 1.8s; } .n5 { animation-delay: 2.4s; } .n6 { animation-delay: 3s; }
+    @keyframes pulse { 0%, 100% { stroke-opacity: 0.45; } 50% { stroke-opacity: 1; } }
+    .dot { animation: dotblink 2s ease-in-out infinite; }
+    @keyframes dotblink { 50% { opacity: 0.25; } }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="380" fill="url(#bg)"/>
+    <rect width="1200" height="380" fill="url(#grid)"/>
+    <circle class="blob1" cx="1000" cy="70" r="270" fill="url(#glowBlue)"/>
+    <circle class="blob2" cx="700" cy="390" r="250" fill="url(#glowPurple)"/>
+
+    <!-- ── Left: identity ── -->
+    <text class="mono rise d1" x="64" y="88" font-size="18" fill="#3fb950">~/aaditya <tspan fill="#8b949e">$</tspan> <tspan fill="#e6edf3">whoami</tspan></text>
+    <text class="sans rise d2" x="62" y="158" font-size="66" font-weight="800" fill="url(#name)" letter-spacing="-1">Aaditya Uniyal</text>
+    <text class="sans rise d3" x="64" y="200" font-size="23" fill="#c9d1d9">AI Engineer  ·  Distributed Backends  ·  Multi-Cloud</text>
+
+    <g class="mono" font-size="19" fill="#79c0ff">
+      <text x="64" y="250" fill="#8b949e">&gt;</text>
+      <text class="role" x="86" y="250">building multi-agent LLM pipelines that ship</text>
+      <text class="role r2" x="86" y="250">designing event-driven, async backends</text>
+      <text class="role r3" x="86" y="250">shipping RAG and semantic search at scale</text>
+    </g>
+
+    <g class="sans rise d4" font-size="14.5" fill="#c9d1d9">
+      <rect x="64" y="292" width="232" height="34" rx="17" fill="#161b22" stroke="#30363d"/>
+      <circle cx="84" cy="309" r="4" fill="#58a6ff"/>
+      <text x="96" y="314">B.Tech CSE · Graphic Era '28</text>
+
+      <rect x="308" y="292" width="222" height="34" rx="17" fill="#161b22" stroke="#30363d"/>
+      <circle class="dot" cx="328" cy="309" r="4" fill="#3fb950"/>
+      <text x="340" y="314">GDG on Campus GEU Lead</text>
+
+      <rect x="542" y="292" width="156" height="34" rx="17" fill="#161b22" stroke="#30363d"/>
+      <circle cx="562" cy="309" r="4" fill="#f778ba"/>
+      <text x="574" y="314">Dehradun, India</text>
+    </g>
+
+    <!-- ── Right: a living system graph ── -->
+    <g fill="none" stroke-width="2">
+      <line class="flow" x1="860" y1="92" x2="1020" y2="92" stroke="#58a6ff"/>
+      <line class="flow" x1="1020" y1="92" x2="1100" y2="182" stroke="#f0883e"/>
+      <line class="flow" x1="1100" y1="182" x2="1020" y2="272" stroke="#f0883e"/>
+      <line class="flow" x1="1020" y1="272" x2="860" y2="272" stroke="#a371f7"/>
+      <line class="flow" x1="860" y1="272" x2="780" y2="182" stroke="#3fb950"/>
+      <line class="flow" x1="780" y1="182" x2="860" y2="92" stroke="#3fb950"/>
+      <line class="flow" x1="780" y1="182" x2="1100" y2="182" stroke="#30363d"/>
+    </g>
+    <text class="mono" x="940" y="170" font-size="12" fill="#8b949e" text-anchor="middle">event-driven</text>
+    <text class="mono" x="940" y="204" font-size="12" fill="#8b949e" text-anchor="middle">async · audited</text>
+
+    <g class="mono" font-size="14" text-anchor="middle" fill="#e6edf3">
+      <rect class="node" x="800" y="72" width="120" height="40" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+      <text x="860" y="97">Next.js</text>
+      <rect class="node n2" x="960" y="72" width="120" height="40" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+      <text x="1020" y="97">FastAPI</text>
+      <rect class="node n3" x="1040" y="162" width="120" height="40" rx="10" fill="#161b22" stroke="#f0883e" stroke-width="1.5"/>
+      <text x="1100" y="187">RabbitMQ</text>
+      <rect class="node n4" x="960" y="252" width="120" height="40" rx="10" fill="#161b22" stroke="#f0883e" stroke-width="1.5"/>
+      <text x="1020" y="277">Workers</text>
+      <rect class="node n5" x="800" y="252" width="120" height="40" rx="10" fill="#161b22" stroke="#a371f7" stroke-width="1.5"/>
+      <text x="860" y="277">LLM Agents</text>
+      <rect class="node n6" x="720" y="162" width="120" height="40" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+      <text x="780" y="187">ChromaDB</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="379" rx="22" fill="none" stroke="#30363d"/>
+</svg>

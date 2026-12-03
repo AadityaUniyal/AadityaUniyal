@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="436" viewBox="0 0 1200 436" role="img" aria-labelledby="t d">
+  <title id="t">Experience timeline, 2026</title>
+  <desc id="d">Engineering: AI Engineering Intern at Cenlub Systems, May to Aug 2026; Backend AI Intern at FlyRank AI, Jun to Aug 2026. Community and leadership: GDG on Campus GEU Campus Organizer (Lead), Oct 2026 to present; AWS Student Builder Group GEU Technical Associate, May 2026 to present; Google Student Ambassador, Apr to Oct 2026; GirlScript Summer of Code Program Ambassador, Apr to Aug 2026.</desc>
+  <style>
+    .sans { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace; }
+    .bar { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: grow 0.9s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes grow { to { transform: scaleX(1); } }
+    .lbl { opacity: 0; animation: fade 0.5s ease-out forwards; }
+    @keyframes fade { to { opacity: 1; } }
+    .pulse { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+  </style>
+  <rect x="0.5" y="0.5" width="1199" height="435" rx="18" fill="#0d1117" stroke="#30363d"/>
+    <line x1="360.0" y1="44" x2="360.0" y2="412" stroke="#ffffff" stroke-opacity="0.05"/>
+  <text class="mono" x="405.0" y="36" font-size="15" text-anchor="middle" fill="#8b949e">Apr</text>
+  <line x1="450.0" y1="44" x2="450.0" y2="412" stroke="#ffffff" stroke-opacity="0.05"/>
+  <text class="mono" x="495.0" y="36" font-size="15" text-anchor="middle" fill="#8b949e">May</text>
+  <line x1="540.0" y1="44" x2="540.0" y2="412" stroke="#ffffff" stroke-opacity="0.05"/>
+  <text class="mono" x="585.0" y="36" font-size="15" text-anchor="middle" fill="#8b949e">Jun</text>
+  <line x1="630.0" y1="44" x2="630.0" y2="412" stroke="#ffffff" stroke-opacity="0.05"/>
+  <text class="mono" x="675.0" y="36" font-size="15" text-anchor="middle" fill="#8b949e">Jul</text>
+  <line x1="720.0" y1="44" x2="720.0" y2="412" stroke="#ffffff" stroke-opacity="0.05"/>
+  <text class="mono" x="765.0" y="36" font-size="15" text-anchor="middle" fill="#8b949e">Aug</text>
+  <line x1="810.0" y1="44" x2="810.0" y2="412" stroke="#ffffff" stroke-opacity="0.05"/>
+  <text class="mono" x="855.0" y="36" font-size="15" text-anchor="middle" fill="#8b949e">Sep</text>
+  <line x1="900.0" y1="44" x2="900.0" y2="412" stroke="#ffffff" stroke-opacity="0.05"/>
+  <text class="mono" x="945.0" y="36" font-size="15" text-anchor="middle" fill="#8b949e">Oct</text>
+  <line x1="990.0" y1="44" x2="990.0" y2="412" stroke="#ffffff" stroke-opacity="0.05"/>
+  <text class="mono" x="1035.0" y="36" font-size="15" text-anchor="middle" fill="#8b949e">Nov</text>
+  <line x1="1080.0" y1="44" x2="1080.0" y2="412" stroke="#ffffff" stroke-opacity="0.05"/>
+  <text class="mono" x="1125.0" y="36" font-size="15" text-anchor="middle" fill="#8b949e">Dec</text>
+  <line x1="1088.7" y1="44" x2="1088.7" y2="412" stroke="#58a6ff" stroke-opacity="0.6" stroke-dasharray="4 5"/>
+  <text class="mono" x="1088.7" y="426" font-size="14" text-anchor="middle" fill="#58a6ff">now</text>
+  <text class="mono" x="32" y="36" font-size="15" fill="#8b949e">2026</text>
+    <text class="mono" x="32" y="84" font-size="14" letter-spacing="1.8" fill="#8b949e">ENGINEERING</text>
+  <text class="sans" x="32" y="123" font-size="18" font-weight="600" fill="#e6edf3">Cenlub Systems (ANSWRS)</text>
+  <rect class="bar" style="animation-delay:0.00s" x="450.0" y="102" width="360.0" height="32" rx="16" fill="#58a6ff" fill-opacity="0.18" stroke="#58a6ff" stroke-opacity="0.8"/>
+  <text class="sans lbl" style="animation-delay:0.50s" x="464.0" y="124" font-size="15.5" font-weight="600" fill="#58a6ff">AI Engineering Intern</text>
+  <text class="sans" x="32" y="169" font-size="18" font-weight="600" fill="#e6edf3">FlyRank AI</text>
+  <rect class="bar" style="animation-delay:0.12s" x="540.0" y="148" width="270.0" height="32" rx="16" fill="#a371f7" fill-opacity="0.18" stroke="#a371f7" stroke-opacity="0.8"/>
+  <text class="sans lbl" style="animation-delay:0.62s" x="554.0" y="170" font-size="15.5" font-weight="600" fill="#a371f7">Backend AI Intern</text>
+  <text class="mono" x="32" y="208" font-size="14" letter-spacing="1.8" fill="#8b949e">COMMUNITY &amp; LEADERSHIP</text>
+  <text class="sans" x="32" y="247" font-size="18" font-weight="600" fill="#e6edf3">GDG on Campus GEU</text>
+  <rect class="bar" style="animation-delay:0.24s" x="900.0" y="226" width="188.7" height="32" rx="16" fill="#3fb950" fill-opacity="0.18" stroke="#3fb950" stroke-opacity="0.8"/>
+  <text class="sans lbl" style="animation-delay:0.74s" x="914.0" y="248" font-size="15.5" font-weight="600" fill="#3fb950">Organizer (Lead)</text>
+  <circle class="pulse" cx="1088.7" cy="242" r="6" fill="#3fb950"/>
+  <text class="sans" x="32" y="293" font-size="18" font-weight="600" fill="#e6edf3">AWS Student Builder Group GEU</text>
+  <rect class="bar" style="animation-delay:0.36s" x="450.0" y="272" width="638.7" height="32" rx="16" fill="#f0883e" fill-opacity="0.18" stroke="#f0883e" stroke-opacity="0.8"/>
+  <text class="sans lbl" style="animation-delay:0.86s" x="464.0" y="294" font-size="15.5" font-weight="600" fill="#f0883e">Technical Associate</text>
+  <circle class="pulse" cx="1088.7" cy="288" r="6" fill="#f0883e"/>
+  <text class="sans" x="32" y="339" font-size="18" font-weight="600" fill="#e6edf3">Google</text>
+  <rect class="bar" style="animation-delay:0.48s" x="360.0" y="318" width="630.0" height="32" rx="16" fill="#d29922" fill-opacity="0.18" stroke="#d29922" stroke-opacity="0.8"/>
+  <text class="sans lbl" style="animation-delay:0.98s" x="374.0" y="340" font-size="15.5" font-weight="600" fill="#d29922">Student Ambassador</text>
+  <text class="sans" x="32" y="385" font-size="18" font-weight="600" fill="#e6edf3">GirlScript Summer of Code</text>
+  <rect class="bar" style="animation-delay:0.60s" x="360.0" y="364" width="450.0" height="32" rx="16" fill="#f778ba" fill-opacity="0.18" stroke="#f778ba" stroke-opacity="0.8"/>
+  <text class="sans lbl" style="animation-delay:1.10s" x="374.0" y="386" font-size="15.5" font-weight="600" fill="#f778ba">Program Ambassador</text>
+</svg>
