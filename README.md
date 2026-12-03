@@ -22,37 +22,23 @@ This year I interned as an AI engineer at **Cenlub Systems**, where I helped bui
 
 ## Selected work
 
-### Quorum
+### Quorum · checks documents so people don't have to
 
-A document intelligence platform. You upload PDFs, review what the system extracted, and ask questions about them. OCR and extraction run as background jobs on RabbitMQ workers, so the API stays responsive, and extractions the system isn't confident about go to a human reviewer. Answers come from RAG over ChromaDB and stream to the UI with Server-Sent Events.
+<a href="https://quorum-os.vercel.app"><img src="assets/quorum-dashboard.jpg" alt="Quorum dashboard: documents verified automatically, a review queue for the ones that need a person, and recent activity" width="100%"></a>
+
+Quorum reads invoices and receipts, points every figure back to where it sits on the page, re-does the arithmetic, and only accepts the fields it can prove. Anything it can't stand behind goes to a human review queue. OCR and extraction run as background jobs on RabbitMQ workers so the API stays responsive, and you can search and ask questions across your documents with RAG over ChromaDB, with answers streamed live over SSE.
 
 `FastAPI` · `Next.js` · `RabbitMQ` · `PostgreSQL` · `ChromaDB` · `Redis`
 
-[Live demo](https://quorum-os.vercel.app) · [Repository](https://github.com/AadityaUniyal/Quorum-)
+**[Try the live demo](https://quorum-os.vercel.app)** (no sign-up) · [Repository](https://github.com/AadityaUniyal/Quorum-)
 
-### Mini-AWS
+### More projects
 
-A team-built, AWS-style platform for compute, storage, databases, networking and serverless, written in Java and Spring Boot. I built the IAM and Lambda modules: functions run in isolated Docker containers, can be triggered by S3 events, and failed instances recover on their own. Unit and integration tests cover permissions, multi-tenant isolation and failures, and run on GitHub Actions.
-
-`Java` · `Spring Boot` · `Docker` · `GitHub Actions`
-
-[Repository](https://github.com/AadityaUniyal/Mini-AWS)
-
-### Darkstori
-
-A backend that ranks candidate dark-store locations for delivery companies using competitor presence, demographics, road distance and predicted demand. I compared XGBoost, Random Forest and Prophet on 20+ features, and the chosen demand model reached 85%+ accuracy on the project's test data. Redis caches repeated calculations and long jobs run in the background.
-
-`Python` · `FastAPI` · `PostgreSQL` · `Redis` · `XGBoost`
-
-[Live demo](https://darkstori.vercel.app) · [Repository](https://github.com/AadityaUniyal/Darkstori)
-
-### Nexus
-
-A logistics and spatial intelligence platform with a real-time 3D map, deterministic what-if simulation and a voice copilot. The AI layer uses Groq (LLaMA 3.3) with Gemini as a fallback.
-
-`TypeScript` · `3D GIS` · `Groq` · `Gemini`
-
-[Live demo](https://nexus-logistics-os.vercel.app/) · [Repository](https://github.com/AadityaUniyal/Nexus)
+| Project | What it is | Built with |
+| :--- | :--- | :--- |
+| **[Mini&#8209;AWS](https://github.com/AadityaUniyal/Mini-AWS)** | A team-built, self-hosted AWS-style cloud. I built the **IAM** and **Lambda** modules: functions run in isolated Docker containers, fire on S3 events, and failed instances recover on their own. Tests for permissions, tenant isolation and failures run on GitHub Actions. | Java · Spring Boot · Docker · GitHub Actions |
+| **[Darkstori](https://github.com/AadityaUniyal/Darkstori)** | Ranks where a delivery company should open its next dark store, using competitor presence, demographics, road distance and predicted demand. I compared XGBoost, Random Forest and Prophet on 20+ features; the chosen model reached 85%+ accuracy on the test data. | Python · FastAPI · PostgreSQL · Redis · XGBoost |
+| **[Nexus](https://github.com/AadityaUniyal/Nexus)** | A logistics operations platform: a live map of fleets and depots, Monte Carlo simulation to predict delays and test reroutes, a separate dashboard for each role, and a no-install driver web app with QR proof of delivery. [Live demo](https://nexus-logistics-os.vercel.app/) | Next.js · FastAPI · PostgreSQL · Leaflet · Azure |
 
 ## Experience
 

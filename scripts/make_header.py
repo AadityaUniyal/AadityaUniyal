@@ -23,18 +23,19 @@ THEMES = {
                  term="#0b0e12", term_edge="#3a4450", term_text="#e6edf3", shadow="#000000"),
 }
 
-W, H = 1200, 450
+W, H = 1200, 478
 MAIN_Y, AI_Y, BE_Y = 335, 282, 388
 
 
-def tag(x, y, text, fill, stroke, ink, bg, delay):
-    """A git-tag shaped label whose pointed tip sits at (x, y)."""
-    w = len(text) * 9.0 + 30
-    d = f"M{x},{y} L{x + 11},{y - 14} H{x + w} q5,0 5,5 V{y + 9} q0,5 -5,5 H{x + 11} Z"
+def tag(x, y, text, date, fill, stroke, ink, muted, bg, delay):
+    """A two-line git-tag shaped label (name + date) whose pointed tip sits at (x, y)."""
+    w = max(len(text) * 9.0, len(date) * 7.4) + 32
+    d = f"M{x},{y} L{x + 13},{y - 21} H{x + w} q5,0 5,5 V{y + 16} q0,5 -5,5 H{x + 13} Z"
     return (f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="0.4s" fill="freeze"/>'
             f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="2" stroke-linejoin="round"/>'
-            f'<circle cx="{x + 11}" cy="{y}" r="2.6" fill="{bg}" stroke="{stroke}" stroke-width="1.6"/>'
-            f'<text x="{x + 20}" y="{y + 4.5}" font-family="{MONO}" font-size="15" font-weight="600" fill="{ink}">{text}</text></g>')
+            f'<circle cx="{x + 12}" cy="{y}" r="2.6" fill="{bg}" stroke="{stroke}" stroke-width="1.6"/>'
+            f'<text x="{x + 22}" y="{y - 3}" font-family="{MONO}" font-size="15" font-weight="700" fill="{ink}">{text}</text>'
+            f'<text x="{x + 22}" y="{y + 14}" font-family="{MONO}" font-size="12" fill="{muted}">{date}</text></g>')
 
 
 def commit(x, y, color, bg, delay, head=False):
@@ -78,7 +79,7 @@ def build(name, t):
 </g>
 ''')
     # ── terminal sticker ──
-    tx, ty, tw, th = 818, 44, 336, 156
+    tx, ty, tw, th = 818, 34, 336, 156
     p.append(f'''<g transform="rotate(-3 {tx + tw / 2} {ty + th / 2})">
   <rect x="{tx + 7}" y="{ty + 8}" width="{tw}" height="{th}" rx="14" fill="{t["shadow"]}" opacity="0.9"/>
   <rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="14" fill="{t["term"]}" stroke="{t["term_edge"]}" stroke-width="2.5"/>
@@ -102,19 +103,19 @@ def build(name, t):
     g.append(f'<text x="640" y="{AI_Y + 30}" font-family="{MONO}" font-size="13" font-style="italic" fill="{t["ai"]}">feat/ai</text>')
 
     commits = [
-        (95, MAIN_Y, "main", "B.Tech @ GEU", "above", 0.5),
-        (330, BE_Y, "be", "Mini-AWS", "below", 1.0),
-        (460, BE_Y, "be", "Darkstori", "below", 1.15),
-        (650, AI_Y, "ai", "Quorum", "above", 1.35),
-        (780, AI_Y, "ai", "Cenlub intern", "above", 1.5),
-        (940, AI_Y, "ai", "FlyRank intern", "above", 1.65),
-        (1070, MAIN_Y, "main", "GDG Lead", "above", 1.85),
+        (95, MAIN_Y, "main", "B.Tech @ GEU", "Aug 2024", "above", 0.5),
+        (330, BE_Y, "be", "Mini-AWS", "Jan 2026", "below", 1.0),
+        (460, BE_Y, "be", "Darkstori", "Feb 2026", "below", 1.15),
+        (650, AI_Y, "ai", "Quorum", "Mar 2026", "above", 1.35),
+        (780, AI_Y, "ai", "Cenlub intern", "May 2026", "above", 1.5),
+        (940, AI_Y, "ai", "FlyRank intern", "Jun 2026", "above", 1.65),
+        (1070, MAIN_Y, "main", "GDG Lead", "Oct 2026", "above", 1.85),
     ]
-    for x, y, br, label, pos, d in commits:
+    for x, y, br, label, date, pos, d in commits:
         col, fill = t[br], t[br + "_t"]
         g.append(commit(x, y, col, t["bg"], d))
-        ly = y - 36 if pos == "above" else y + 36
-        g.append(tag(x - 8, ly, label, fill, col, t["ink"], t["bg"], d + 0.15))
+        ly = y - 46 if pos == "above" else y + 46
+        g.append(tag(x - 8, ly, label, date, fill, col, t["ink"], t["muted"], t["bg"], d + 0.15))
     g.append(commit(1140, MAIN_Y, t["main"], t["bg"], 2.05, head=True))
     g.append(f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.2s" dur="0.4s" fill="freeze"/>'
              f'<rect x="1086" y="{MAIN_Y + 22}" width="92" height="26" rx="13" fill="{t["main"]}"/>'
@@ -131,4 +132,5 @@ def build(name, t):
 for name, theme in THEMES.items():
     build(name, theme)
 print("ok")
+
 
