@@ -27,7 +27,7 @@ IMPACT = [
     ("cenlub/rfq-agents", "−70%", "manual RFQ work", "multi-agent LLM pipeline", "ai", 7),
     ("cenlub/auditor-agent", "−40%", "manual verification", "agent checks specs first", "ai", 4),
     ("hackathon/goldman-sachs", "Top 19%", "of 15,593 participants", "Engineering Hackathon", "main", 8),
-    ("leetcode/solutions", "500+", "problems solved", "data structures + algos", "be", 10),
+    ("leetcode/solutions", "600+", "problems solved", "data structures + algos", "be", 10),
 ]
 
 
@@ -35,12 +35,12 @@ def impact(t):
     W, H = 1200, 320
     p = [open_svg(W, H, t, "Impact in numbers",
                   "Cenlub Systems: multi-agent LLM pipeline cut manual RFQ processing by 70%; auditor agent cut manual "
-                  "verification by 40%. Top 19% of 15,593 at the Goldman Sachs Engineering Hackathon. 500+ LeetCode problems solved.")]
+                  "verification by 40%. Top 19% of 15,593 at the Goldman Sachs Engineering Hackathon. 600+ LeetCode problems solved.")]
     p.append(prompt(48, 58, "git diff --stat", "what changed when I shipped", t))
     for i, (path, big, label, sub, key, n) in enumerate(IMPACT):
         x, y, w, h = 48 + i * 282, 88, 258, 196
         d = 0.2 + i * 0.18
-        p.append(pop(d))
+        p.append("<g><g>")  # static: the numbers must be readable the moment the image loads
         p.append(card(x, y, w, h, t))
         p.append(f'<text x="{x + 20}" y="{y + 32}" font-family="{MONO}" font-size="15" fill="{t["muted"]}">{esc(path)}</text>')
         p.append(f'<text x="{x + 18}" y="{y + 90}" font-family="{SANS}" font-size="50" font-weight="800" fill="{t[key]}" letter-spacing="-1">{esc(big)}</text>')
@@ -90,7 +90,7 @@ def architecture(name, t):
     W, H = 1200, 660
     p = [open_svg(W, H, t, "How my stack fits together",
                   "The systems I build, end to end. A user hits a Next.js and React frontend; requests go to FastAPI or "
-                  "Spring Boot APIs; slow work is queued on RabbitMQ; workers run LLM agents, RAG, XGBoost and OpenCV; "
+                  "Spring Boot APIs; slow work is queued on RabbitMQ; workers run LLM agents, RAG, LightGBM and OpenCV; "
                   "results stream back over SSE. Data lives in PostgreSQL, Redis and ChromaDB. Written in Python, Java, "
                   "TypeScript and C++. Shipped with git push, GitHub Actions CI, Docker, and deployed to Azure, Google Cloud, "
                   "Vercel and Render.")]
@@ -123,7 +123,7 @@ def architecture(name, t):
     p.append(node(390, 122, 230, 140, "api", "be", [("fastapi", "FastAPI"), ("spring", "Spring Boot")], t, name, 0.5))
     p.append(node(660, 122, 130, 140, "queue", "pu", [("rabbitmq", "RabbitMQ")], t, name, 0.65))
     p.append(node(830, 122, 330, 140, "ai workers", "ai",
-                  [("#LLM", "agents"), ("#RAG", "RAG"), ("#XGB", "XGBoost"), ("opencv", "OpenCV")], t, name, 0.8))
+                  [("#LLM", "agents"), ("#RAG", "RAG"), ("#GBM", "LightGBM"), ("opencv", "OpenCV")], t, name, 0.8))
     p.append(node(40, 352, 310, 130, "written in", "main",
                   [("python", "Python"), ("java", "Java"), ("ts", "TS"), ("cpp", "C++")], t, name, 0.95, isz=44))
     p.append(node(390, 352, 770, 130, "data", "yl",
@@ -158,23 +158,28 @@ def architecture(name, t):
 
 
 # ───────────────────────────── other projects ─────────────────────────────
+# Every number here comes from the project's own README, measured on held-out or real data.
 PROJECTS = [
     dict(key="quorum", branch="ai/quorum", col="ai", title="Quorum",
          line="Invoice verification that refuses to guess.",
-         big="7 agents", small="check every document", pills=["live demo"],
+         big="−45%", small="human field checks, held-out test", pills=["live demo"],
          icons=["nextjs", "fastapi", "postgres", "rabbitmq", "redis"]),
-    dict(key="mini-aws", branch="backend/mini-aws", col="be", title="Mini-AWS",
-         line="A self-hosted, AWS-style cloud, built as a team.",
-         big="IAM + Lambda", small="the parts I built", pills=["team", "CI on Actions"],
-         icons=["java", "spring", "docker", "githubactions"]),
     dict(key="darkstori", branch="ml/darkstori", col="yl", title="Darkstori",
-         line="Ranks where to open the next dark store for fast delivery.",
-         big="85%+", small="accuracy on test data", pills=["XGBoost · RF · Prophet"],
-         icons=["python", "fastapi", "postgres", "redis", "sklearn"]),
-    dict(key="nexus", branch="ops/nexus", col="pu", title="Nexus",
-         line="Logistics ops: live fleet map, role dashboards, driver app.",
-         big="Monte Carlo", small="delay + reroute simulation", pills=["live demo"],
-         icons=["nextjs", "ts", "fastapi", "postgres", "azure"]),
+         line="Plans tonight's discounts on near-expiry dark-store stock.",
+         big="−8.6%", small="forecast error vs baseline, real data", pills=["live demo"],
+         icons=["python", "fastapi", "postgres", "redis", "react"]),
+    dict(key="minicloud", branch="backend/minicloud", col="be", title="MiniCloud",
+         line="A small AWS you run locally: IAM, EC2, S3 and Lambda.",
+         big="282 tests", small="IAM policy checked on every call", pills=["CI on Actions"],
+         icons=["java", "spring", "docker", "githubactions"]),
+    dict(key="barrierlens", branch="a11y/barrierlens", col="pu", title="BarrierLens",
+         line="Finds keyboard traps on real web pages, with proof.",
+         big="1.00", small="precision, all 4 detectors (19 pages)", pills=["GitHub Action"],
+         icons=["ts", "nextjs", "postgres", "docker", "githubactions"]),
+    dict(key="smarty", branch="ai/smarty", col="pk", title="Smarty",
+         line="Log Indian meals in Hinglish; a calorie coach adapts.",
+         big="94% vs 76%", small="meal parser vs baseline (49 items)", pills=["live demo"],
+         icons=["react", "ts", "fastapi", "postgres"]),
 ]
 
 
@@ -214,17 +219,17 @@ def title_bar(cmd, comment, t, desc):
 
 # ───────────────────────────── tech stack lanes ─────────────────────────────
 LANES = [
-    ("languages", "main", [("python", "Python", "Quorum · Darkstori"), ("java", "Java", "Mini-AWS"),
-                           ("cpp", "C++", "500+ LeetCode"), ("ts", "TypeScript", "Nexus"), ("#SQL", "SQL", "every backend")]),
+    ("languages", "main", [("python", "Python", "Quorum · Darkstori"), ("java", "Java", "MiniCloud"),
+                           ("cpp", "C++", "600+ LeetCode"), ("ts", "TypeScript", "BarrierLens · Smarty"), ("#SQL", "SQL", "every backend")]),
     ("ai & ml", "ai", [("#LLM", "LLM agents", "Cenlub · Quorum"), ("#RAG", "RAG", "Quorum"),
-                       ("#XGB", "XGBoost", "Darkstori"), ("sklearn", "scikit-learn", "Darkstori"), ("opencv", "OpenCV", "CamerTrack")]),
-    ("backend", "be", [("fastapi", "FastAPI", "Quorum · Nexus"), ("spring", "Spring Boot", "Mini-AWS"),
+                       ("#GBM", "LightGBM", "Darkstori"), ("#AI", "Gemini · Groq", "Smarty"), ("opencv", "OpenCV", "CamerTrack")]),
+    ("backend", "be", [("fastapi", "FastAPI", "Quorum · Darkstori"), ("spring", "Spring Boot", "MiniCloud"),
                        ("rabbitmq", "RabbitMQ", "Quorum"), ("flask", "Flask", "CamerTrack"), ("#SSE", "REST + SSE", "Quorum")]),
-    ("data", "yl", [("postgres", "PostgreSQL", "Quorum + 2 more"), ("redis", "Redis", "Quorum · Darkstori"),
+    ("data", "yl", [("postgres", "PostgreSQL", "Quorum + 3 more"), ("redis", "Redis", "Quorum · Darkstori"),
                     ("#Ch", "ChromaDB", "Quorum search")]),
-    ("cloud & ops", "pu", [("docker", "Docker", "Mini-AWS · Quorum"), ("githubactions", "GitHub Actions", "CI everywhere"),
-                           ("azure", "Azure", "Nexus · certified"), ("gcp", "Google Cloud", "certified"), ("#▲", "Vercel + Render", "Quorum live")]),
-    ("frontend", "pk", [("nextjs", "Next.js", "Quorum · Nexus"), ("react", "React", "Quorum · Nexus"), ("#Lf", "Leaflet", "Nexus maps")]),
+    ("cloud & ops", "pu", [("docker", "Docker", "MiniCloud · Quorum"), ("githubactions", "GitHub Actions", "CI everywhere"),
+                           ("azure", "Azure", "Nexus · certified"), ("gcp", "Google Cloud", "certified"), ("#▲", "Vercel + Render", "3 live demos")]),
+    ("frontend", "pk", [("nextjs", "Next.js", "Quorum · BarrierLens"), ("react", "React", "Darkstori · Smarty"), ("#Lf", "Leaflet", "Nexus maps")]),
 ]
 
 
@@ -317,20 +322,20 @@ def footer(t):
              f'<circle cx="{tx + 64}" cy="{ty + 22}" r="6" fill="#28c840"/>'
              f'<text x="{tx + tw - 20}" y="{ty + 27}" font-family="{MONO}" font-size="13" fill="#7d8590" text-anchor="end">~/aaditya</text>')
     lines = [
-        ('<tspan fill="#3fb950">$</tspan> git checkout -b build-with-aaditya', 0.4),
-        ('<tspan fill="#9aa4ae">Switched to a new branch \'</tspan><tspan fill="#79c0ff">build-with-aaditya</tspan><tspan fill="#9aa4ae">\'</tspan>', 1.6),
-        ('<tspan fill="#3fb950">$</tspan> git commit -m <tspan fill="#ffa657">"backend + AI engineering, let\'s talk"</tspan>', 2.2),
-        ('<tspan fill="#9aa4ae">→</tspan> <tspan fill="#e6edf3" font-weight="700">aaditya.uniyal22@gmail.com</tspan>', 3.6),
+        ('<tspan fill="#3fb950">$</tspan> git checkout -b build-with-aaditya', 0.2),
+        ('<tspan fill="#9aa4ae">Switched to a new branch \'</tspan><tspan fill="#79c0ff">build-with-aaditya</tspan><tspan fill="#9aa4ae">\'</tspan>', 0.8),
+        ('<tspan fill="#3fb950">$</tspan> git commit -m <tspan fill="#ffa657">"backend + AI engineering, let\'s talk"</tspan>', 1.1),
+        ('<tspan fill="#9aa4ae">→</tspan> <tspan fill="#e6edf3" font-weight="700">aaditya.uniyal22@gmail.com</tspan>', 1.8),
     ]
     for i, (txt, b) in enumerate(lines):
         y = ty + 70 + i * 36
         cid = f"type{i}"
         p.append(f'<clipPath id="{cid}"><rect x="{tx}" y="{y - 22}" width="0" height="32">'
-                 f'<animate attributeName="width" from="0" to="{tw}" begin="{b}s" dur="{1.1 if i in (0, 2) else 0.25}s" fill="freeze"/></rect></clipPath>'
+                 f'<animate attributeName="width" from="0" to="{tw}" begin="{b}s" dur="{0.55 if i in (0, 2) else 0.2}s" fill="freeze"/></rect></clipPath>'
                  f'<text x="{tx + 26}" y="{y}" font-family="{MONO}" font-size="19" fill="#e6edf3" clip-path="url(#{cid})">{txt}</text>')
     cy = ty + 70 + 3 * 36
     p.append(f'<rect x="{tx + 26 + 29 * 11.4:.0f}" y="{cy - 17}" width="11" height="22" fill="#e6edf3" opacity="0">'
-             f'<animate attributeName="opacity" values="1;0;1" dur="1s" begin="4s" calcMode="discrete" repeatCount="indefinite"/></rect>')
+             f'<animate attributeName="opacity" values="1;0;1" dur="1s" begin="2s" calcMode="discrete" repeatCount="indefinite"/></rect>')
     p.append('</g>')
     p.append(close_svg(W, H, t))
     return "".join(p)
@@ -343,7 +348,7 @@ if __name__ == "__main__":
         write(f"impact-{name}.svg", impact(t))
         write(f"arch-{name}.svg", architecture(name, t))
         write(f"title-projects-{name}.svg", title_bar("git branch -a", "things I've built", t,
-                                                      "Projects: Quorum, Mini-AWS, Darkstori, Nexus"))
+                                                      "Projects: Quorum, Darkstori, MiniCloud, BarrierLens, Smarty"))
         for i, pr in enumerate(PROJECTS):
             write(f"proj-{pr['key']}-{name}.svg", project(pr, name, t, i))
         write(f"stack-{name}.svg", stack(name, t))

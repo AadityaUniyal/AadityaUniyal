@@ -75,15 +75,21 @@ def pill(x, y, text, fill, ink, size=15, mono=True, stroke=None, h=None, bold=Tr
             f'font-size="{size}" font-weight="{700 if bold else 400}" fill="{ink}" text-anchor="middle">{esc(text)}</text>'), w
 
 
-def pop(delay, dy=14, dur=0.5):
-    """Opens two groups (close with '</g></g>') that fade + slide their content in once."""
+def pop(delay, dy=14, dur=0.35):
+    """Opens two groups (close with '</g></g>') that fade + slide their content in once.
+
+    Delays are halved so nothing stays blank for long when a reader scrolls past quickly.
+    """
+    delay *= 0.5
     return (f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="{dur}s" fill="freeze"/>'
             f'<g><animateTransform attributeName="transform" type="translate" from="0 {dy}" to="0 0" begin="{delay:.2f}s" '
             f'dur="{dur}s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1"/>')
 
 
 def data_uri(path, mime):
-    return f"data:{mime};base64," + base64.b64encode(Path(path).read_bytes()).decode()
+    # LF line endings, so a Windows checkout (autocrlf) builds the same bytes as CI
+    data = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    return f"data:{mime};base64," + base64.b64encode(data).decode()
 
 
 def icon(name, theme, x, y, size):

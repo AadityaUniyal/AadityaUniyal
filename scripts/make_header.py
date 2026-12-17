@@ -58,7 +58,7 @@ def branch_path(d, color, delay, length=900):
 def build(name, t):
     p = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">
 <title id="title">Aaditya Uniyal</title>
-<desc id="desc">Aaditya Uniyal builds AI agents and the backends they run on. Dehradun, India. B.Tech CSE at Graphic Era University, Lead of GDG on Campus GEU. Drawn as a git commit graph: started B.Tech at GEU; built Mini-AWS and Darkstori on a backend branch; built Quorum and interned at Cenlub Systems and FlyRank AI on an AI branch; merged into main as GDG Lead.</desc>
+<desc id="desc">Aaditya Uniyal builds AI agents and the backends they run on. Dehradun, India. B.Tech CSE at Graphic Era University, Lead of GDG on Campus GEU. Drawn as a git commit graph: started B.Tech at GEU; built MiniCloud and Darkstori on a backend branch; built Quorum and interned at Cenlub Systems and FlyRank AI on an AI branch; merged into main as GDG Lead.</desc>
 <defs>
   <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="{t["grid"]}"/></pattern>
   <clipPath id="frame"><rect width="{W}" height="{H}" rx="18"/></clipPath>
@@ -104,7 +104,7 @@ def build(name, t):
 
     commits = [
         (95, MAIN_Y, "main", "B.Tech @ GEU", "Aug 2024", "above", 0.5),
-        (330, BE_Y, "be", "Mini-AWS", "Jan 2026", "below", 1.0),
+        (330, BE_Y, "be", "MiniCloud", "Jan 2026", "below", 1.0),
         (460, BE_Y, "be", "Darkstori", "Feb 2026", "below", 1.15),
         (650, AI_Y, "ai", "Quorum", "Mar 2026", "above", 1.35),
         (780, AI_Y, "ai", "Cenlub intern", "May 2026", "above", 1.5),

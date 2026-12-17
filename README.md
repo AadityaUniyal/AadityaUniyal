@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" alt="Aaditya Uniyal. I build AI agents and the backends they run on. Dehradun, India · B.Tech CSE '28 · Lead, GDG on Campus GEU. Drawn as a git commit graph: B.Tech at GEU, Mini-AWS and Darkstori on a backend branch, Quorum and internships at Cenlub Systems and FlyRank AI on an AI branch, merged into main as GDG Lead." width="100%">
+  <img src="assets/header-light.svg" alt="Aaditya Uniyal. I build AI agents and the backends they run on. Dehradun, India · B.Tech CSE '28 · Lead, GDG on Campus GEU. Drawn as a git commit graph: B.Tech at GEU, MiniCloud and Darkstori on a backend branch, Quorum and internships at Cenlub Systems and FlyRank AI on an AI branch, merged into main as GDG Lead." width="100%">
 </picture>
 
 <p align="center">
@@ -9,19 +9,27 @@
   <a href="mailto:aaditya.uniyal22@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email" height="46"></picture></a>
 </p>
 
+I'm a Computer Science undergrad at Graphic Era University (B.Tech '28) and Lead of GDG on Campus GEU.
+I build AI agents and the backends they run on, and I measure whether they work: every project below
+reports its results against a baseline or a held-out test set.
+
+**Interned at** Cenlub Systems (multi-agent LLM pipeline, −70% manual RFQ work) and FlyRank AI ·
+**Top 19%** of 15,593 at the Goldman Sachs Engineering Hackathon · **600+** LeetCode problems ·
+**Stack:** Python, Java, TypeScript, FastAPI, Spring Boot, PostgreSQL, Next.js, Docker
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/arch-dark.svg">
-  <img src="assets/arch-light.svg" alt="git show main:architecture, how my stack fits together. A user hits a Next.js and React frontend; requests go to FastAPI or Spring Boot APIs; slow work is queued on RabbitMQ; AI workers run LLM agents, RAG, XGBoost and OpenCV; results stream back over SSE. Data in PostgreSQL, Redis and ChromaDB. Written in Python, Java, TypeScript and C++. Shipped with git push, GitHub Actions, Docker, to Azure, Google Cloud, Vercel and Render." width="100%">
+  <img src="assets/arch-light.svg" alt="git show main:architecture, how my stack fits together. A user hits a Next.js and React frontend; requests go to FastAPI or Spring Boot APIs; slow work is queued on RabbitMQ; AI workers run LLM agents, RAG, LightGBM and OpenCV; results stream back over SSE. Data in PostgreSQL, Redis and ChromaDB. Written in Python, Java, TypeScript and C++. Shipped with git push, GitHub Actions, Docker, to Azure, Google Cloud, Vercel and Render." width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img src="assets/stack-light.svg" alt="git log --stat: tech I've shipped with, and where. Languages: Python, Java, C++, TypeScript, SQL. AI and ML: LLM agents, RAG, XGBoost, scikit-learn, OpenCV. Backend: FastAPI, Spring Boot, RabbitMQ, Flask, REST and SSE. Data: PostgreSQL, Redis, ChromaDB. Cloud and ops: Docker, GitHub Actions, Azure, Google Cloud, Vercel and Render. Frontend: Next.js, React, Leaflet." width="100%">
+  <img src="assets/stack-light.svg" alt="git log --stat: tech I've shipped with, and where. Languages: Python, Java, C++, TypeScript, SQL. AI and ML: LLM agents, RAG, LightGBM, Gemini and Groq, OpenCV. Backend: FastAPI, Spring Boot, RabbitMQ, Flask, REST and SSE. Data: PostgreSQL, Redis, ChromaDB. Cloud and ops: Docker, GitHub Actions, Azure, Google Cloud, Vercel and Render. Frontend: Next.js, React, Leaflet." width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg">
-  <img src="assets/impact-light.svg" alt="git diff --stat. Cenlub Systems: a multi-agent LLM pipeline cut manual RFQ processing by 70%, and an auditor agent cut manual verification by 40%. Top 19% of 15,593 at the Goldman Sachs Engineering Hackathon. 500+ LeetCode problems solved." width="100%">
+  <img src="assets/impact-light.svg" alt="git diff --stat. Cenlub Systems: a multi-agent LLM pipeline cut manual RFQ processing by 70%, and an auditor agent cut manual verification by 40%. Top 19% of 15,593 at the Goldman Sachs Engineering Hackathon. 600+ LeetCode problems solved." width="100%">
 </picture>
 
 <picture>
@@ -30,19 +38,23 @@
 </picture>
 <p><a href="https://github.com/AadityaUniyal/Quorum-"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/proj-quorum-dark.svg">
-  <img src="assets/proj-quorum-light.svg" alt="Quorum: invoice verification that refuses to guess. Seven agents check every document; live demo at quorum-os.vercel.app. Next.js, FastAPI, PostgreSQL, RabbitMQ, Redis." width="100%">
-</picture></a></p>
-<p><a href="https://github.com/AadityaUniyal/Mini-AWS"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proj-mini-aws-dark.svg">
-  <img src="assets/proj-mini-aws-light.svg" alt="Mini-AWS: a self-hosted AWS-style cloud built as a team. I built IAM and Lambda. Java, Spring Boot, Docker, GitHub Actions." width="100%">
+  <img src="assets/proj-quorum-light.svg" alt="Quorum: invoice verification that refuses to guess. Learned field confidence removes 45% of human field checks on a held-out test set of 326 scanned receipts. Live demo at quorum-os.vercel.app. Next.js, FastAPI, PostgreSQL, RabbitMQ, Redis." width="100%">
 </picture></a></p>
 <p><a href="https://github.com/AadityaUniyal/Darkstori"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/proj-darkstori-dark.svg">
-  <img src="assets/proj-darkstori-light.svg" alt="Darkstori: ranks where to open the next dark store. XGBoost, Random Forest and Prophet; 85%+ accuracy on test data. Python, FastAPI, PostgreSQL, Redis, scikit-learn." width="100%">
+  <img src="assets/proj-darkstori-light.svg" alt="Darkstori: plans tonight's discounts on near-expiry stock in quick-commerce dark stores. Its demand forecast cuts error (WAPE) by 8.6% against a 7-day moving average on real retail data. Live demo at darkstori.vercel.app. Python, FastAPI, PostgreSQL, Redis, React." width="100%">
 </picture></a></p>
-<p><a href="https://github.com/AadityaUniyal/Nexus"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proj-nexus-dark.svg">
-  <img src="assets/proj-nexus-light.svg" alt="Nexus: logistics operations with a live fleet map, role dashboards, a driver app and Monte Carlo delay and reroute simulation. Next.js, TypeScript, FastAPI, PostgreSQL, Azure." width="100%">
+<p><a href="https://github.com/AadityaUniyal/Mini-AWS"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proj-minicloud-dark.svg">
+  <img src="assets/proj-minicloud-light.svg" alt="MiniCloud: a small AWS you run on your own machine, with IAM, EC2, S3 and Lambda. IAM policies are checked on every call; 282 tests. Java, Spring Boot, Docker, GitHub Actions." width="100%">
+</picture></a></p>
+<p><a href="https://github.com/AadityaUniyal/BarrierLens"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proj-barrierlens-dark.svg">
+  <img src="assets/proj-barrierlens-light.svg" alt="BarrierLens: finds keyboard traps and other keyboard barriers on real web pages in Chromium, with replayable proof. Precision 1.00 for all four detectors on 19 labelled pages. Runs as a GitHub Action. TypeScript, Next.js, PostgreSQL, Docker." width="100%">
+</picture></a></p>
+<p><a href="https://github.com/AadityaUniyal/Fitness_Smarty"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proj-smarty-dark.svg">
+  <img src="assets/proj-smarty-light.svg" alt="Smarty: log Indian meals in Hinglish and an adaptive calorie coach adjusts your plan. The meal parser picks the right food 94% of the time on 49 test items, against 76% for an alias-only baseline. Live demo at smartyfit.vercel.app. React, TypeScript, FastAPI, PostgreSQL." width="100%">
 </picture></a></p>
 
 <p><a href="https://github.com/AadityaUniyal?tab=repositories"><picture>
