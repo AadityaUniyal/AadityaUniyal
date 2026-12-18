@@ -4,6 +4,8 @@ Live numbers (contributions, streaks, repos) come from scripts/stats.py instead.
 """
 from theme import MONO, SANS, THEMES, card, close_svg, esc, icon, mono_tile, open_svg, pill, pop, prompt, w_est, write
 
+import character
+
 
 
 # ───────────────────────────── links (tag-shaped chips) ─────────────────────────────
@@ -20,6 +22,48 @@ def link_chip(name, key, t):
             f'<circle cx="34" cy="{h / 2}" r="5" fill="{t["bg"]}" stroke="{col}" stroke-width="2"/>'
             f'<text x="54" y="{h / 2 + 7}" font-family="{MONO}" font-size="20" font-weight="700" fill="{t["ink"]}">{name}'
             f'<tspan fill="{col}"> ↗</tspan></text></svg>')
+
+
+# ───────────────────────────── whoami: me, waving, with the short version ─────────────────────────────
+# colours the cartoon needs that the shared palette doesn't have
+CHAR = {
+    "light": dict(lid="#d8dee4", lid_edge="#afb8c1", desk="#a07a58", mug="#f28c38", steam="#8c959f"),
+    "dark": dict(lid="#9aa4ae", lid_edge="#6e7681", desk="#7a5c43", mug="#f28c38", steam="#9198a1"),
+}
+CHIPS = [[("interned · Cenlub Systems", "be"), ("interned · FlyRank AI", "main")],
+         [("−70% manual RFQ work at Cenlub", "ai"), ("600+ LeetCode", "pu")]]
+
+
+def whoami(name, t):
+    W, H = 1200, 340
+    ct = dict(t, **CHAR[name], accent=t["main"], blob=t["main_t"], bubble=t["card"])
+    p = [open_svg(W, H, t, "whoami",
+                  "About Aaditya: I build AI agents and measure if they work. B.Tech CSE '28 at Graphic Era University, "
+                  "Lead of GDG on Campus GEU. Interned at Cenlub Systems, where a multi-agent LLM pipeline cut manual RFQ "
+                  "work by 70%, and at FlyRank AI. 600+ LeetCode problems. A cartoon of Aaditya at a laptop waves hello.",
+                  extra_defs=character.defs(ct))]
+    p.append(prompt(48, 58, "whoami", "the short version", t))
+    p.append(pop(0.15, dy=12))
+    p.append(f'<text x="48" y="128" font-family="{SANS}" font-size="44" font-weight="800" fill="{t["ink"]}" letter-spacing="-1">'
+             f'I build <tspan fill="{t["ai"]}">AI agents</tspan></text>'
+             f'<text x="48" y="178" font-family="{SANS}" font-size="44" font-weight="800" fill="{t["ink"]}" letter-spacing="-1">'
+             f'and measure if they work.</text></g></g>')
+    p.append(pop(0.35, dy=8))
+    p.append(f'<text x="50" y="214" font-family="{SANS}" font-size="18" fill="{t["muted"]}">'
+             f"B.Tech CSE '28, Graphic Era University · Lead, GDG on Campus GEU</text></g></g>")
+    n = 0
+    for r, row in enumerate(CHIPS):
+        x = 48
+        for label, key in row:
+            p.append(pop(0.5 + n * 0.1, dy=6))
+            s, w = pill(x, 236 + r * 44, label, t[key + "_t"], t[key], size=14, stroke=t[key])
+            p.append(s + '</g></g>')
+            x += w + 10
+            n += 1
+    # me at my desk, scaled down to sit on the right
+    p.append(f'<g transform="translate(232,6) scale(0.78)">{character.draw(ct)}</g>')
+    p.append(close_svg(W, H, t))
+    return "".join(p)
 
 
 # ───────────────────────────── how my stack fits together ─────────────────────────────
@@ -294,6 +338,7 @@ if __name__ == "__main__":
     for name, t in THEMES.items():
         for ln, key in LINKS:
             write(f"link-{ln}-{name}.svg", link_chip(ln, key, t))
+        write(f"whoami-{name}.svg", whoami(name, t))
         write(f"arch-{name}.svg", architecture(name, t))
         write(f"title-projects-{name}.svg", title_bar("git branch -a", "things I've built", t,
                                                       "Projects: Quorum, Darkstori, MiniCloud, BarrierLens, Smarty"))

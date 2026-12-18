@@ -9,13 +9,10 @@
   <a href="mailto:aaditya.uniyal22@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email" height="46"></picture></a>
 </p>
 
-I'm a Computer Science undergrad at Graphic Era University (B.Tech '28) and Lead of GDG on Campus GEU.
-I build AI agents and the backends they run on, and I measure whether they work: each project below
-shows a number taken from its own repo.
-
-**Interned at** Cenlub Systems (multi-agent LLM pipeline, −70% manual RFQ work) and FlyRank AI ·
-**600+** LeetCode problems ·
-**Stack:** Python, Java, TypeScript, FastAPI, Spring Boot, PostgreSQL, Next.js, Docker
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg">
+  <img src="assets/whoami-light.svg" alt="whoami: I build AI agents and measure if they work. B.Tech CSE '28 at Graphic Era University, Lead of GDG on Campus GEU. Interned at Cenlub Systems, where a multi-agent LLM pipeline cut manual RFQ work by 70%, and at FlyRank AI. 600+ LeetCode problems. A cartoon of Aaditya at a laptop waves hello." width="100%">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/arch-dark.svg">
