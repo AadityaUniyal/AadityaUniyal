@@ -23,26 +23,6 @@ def link_chip(name, key, t):
 
 
 # ───────────────────────────── how my stack fits together ─────────────────────────────
-def node(x, y, w, h, label, key, items, t, name, delay, isz=48):
-    """A system box: tag-style label on its top edge, logos spread across it, names underneath."""
-    col = t[key]
-    out = [pop(delay, dy=10), card(x, y, w, h, t)]
-    lw = w_est(label, 15, mono=True) + 24
-    out.append(f'<rect x="{x + 16}" y="{y - 15}" width="{lw:.0f}" height="30" rx="15" fill="{t[key + "_t"]}" stroke="{col}" stroke-width="2.5"/>'
-               f'<text x="{x + 16 + lw / 2:.0f}" y="{y + 5}" font-family="{MONO}" font-size="15" font-weight="700" fill="{col}" text-anchor="middle">{esc(label)}</text>')
-    slot = w / len(items)
-    for i, (ic, nm) in enumerate(items):
-        cx = x + slot * (i + 0.5)
-        iy = y + 26
-        if ic.startswith("#"):
-            out.append(mono_tile(ic[1:], cx - isz / 2, iy, isz, t[key + "_t"], col, t["edge"]))
-        else:
-            out.append(icon(ic, name, cx - isz / 2, iy, isz))
-        out.append(f'<text x="{cx:.0f}" y="{y + h - 16}" font-family="{SANS}" font-size="16" font-weight="700" fill="{t["ink"]}" text-anchor="middle">{esc(nm)}</text>')
-    out.append('</g></g>')
-    return "".join(out)
-
-
 def flow(d, col, t, width=3.5, speed=0.9, reverse=False):
     """A connector whose dashes keep moving along it."""
     a, b = (0, 24) if reverse else (24, 0)
@@ -51,72 +31,77 @@ def flow(d, col, t, width=3.5, speed=0.9, reverse=False):
 
 
 def architecture(name, t):
-    W, H = 1200, 660
+    """One request, end to end: a packet rides the rail through each part of the stack, every
+    station lights up as it passes, and the result streams back underneath over SSE."""
+    W, H = 1200, 262
+    RY, BY = 140, 226            # the request rail and the return line
+    X0, X1, XR = 96, 1065, 1164  # user, data, where the reply turns back
+    LOOP = 2 * (XR - X0) + 2 * (BY - RY)
+    TURN = (XR - X0) / LOOP      # the moment the request becomes a reply
+    DUR = 7.0
     p = [open_svg(W, H, t, "How my stack fits together",
-                  "The systems I build, end to end. A user hits a Next.js and React frontend; requests go to FastAPI or "
-                  "Spring Boot APIs; slow work is queued on RabbitMQ; workers run LLM agents, RAG, LightGBM and OpenCV; "
-                  "results stream back over SSE. Data lives in PostgreSQL, Redis and ChromaDB. Written in Python, Java, "
-                  "TypeScript and C++. Shipped with git push, GitHub Actions CI, Docker, and deployed to Azure, Google Cloud, "
-                  "Vercel and Render.")]
-    p.append(prompt(48, 58, "git show main:architecture", "how my stack fits together", t))
+                  "One request, end to end. A user hits a Next.js and React frontend, which calls FastAPI or "
+                  "Spring Boot APIs; slow work is queued on RabbitMQ; workers run LLM agents, RAG, LightGBM and "
+                  "OpenCV; data lives in PostgreSQL, Redis and ChromaDB; results stream back to the user over SSE.")]
+    p.append(prompt(48, 50, "git show main:architecture", "one request, end to end", t))
 
-    ROW = 190
-    # traffic first, so the boxes sit on top of it and requests look like they pass through
-    p.append(flow(f"M118,{ROW} H1150", t["muted"], t))
-    for k, col in enumerate((t["main"], t["ai"], t["be"])):
-        b = 0.8 + k * 1.3
-        p.append(f'<circle r="7" fill="{col}" stroke="{t["edge"]}" stroke-width="2" opacity="0"><set attributeName="opacity" to="1" begin="{b}s"/>'
-                 f'<animateMotion path="M118,{ROW} H1150" dur="3.9s" begin="{b}s" repeatCount="indefinite"/></circle>')
-    # results stream back over SSE
-    p.append(flow("M995,262 V300 H250 V262", t["be"], t, width=3, reverse=False))
-    p.append(f'<rect x="490" y="287" width="270" height="26" rx="13" fill="{t["bg"]}"/>'
-             f'<text x="625" y="306" font-family="{MONO}" font-size="15" fill="{t["be"]}" text-anchor="middle">← results stream back · SSE</text>')
-    # reads and writes
-    p.append(flow("M520,262 V352", t["yl"], t, width=3))
-    p.append(flow("M1080,262 V352", t["yl"], t, width=3))
+    # rails first, so the stations sit on top and the request passes through them
+    p.append(flow(f"M{X0},{RY} H{X1}", t["muted"], t, width=3))
+    p.append(flow(f"M{X1},{RY} H{XR} V{BY} H{X0} V{RY + 23}", t["be"], t, width=3))
+    lab = "results stream back · SSE"
+    lw = w_est(lab, 14, mono=True) + 24
+    p.append(f'<rect x="{(X0 + X1) / 2 - lw / 2:.0f}" y="{BY - 13}" width="{lw:.0f}" height="26" rx="13" fill="{t["bg"]}" stroke="{t["be"]}" stroke-width="2"/>'
+             f'<text x="{(X0 + X1) / 2:.0f}" y="{BY + 5}" font-family="{MONO}" font-size="14" font-weight="700" fill="{t["be"]}" text-anchor="middle">← {esc(lab)}</text>')
 
-    # you
-    p.append(pop(0.2, dy=10))
-    p.append(f'<rect x="44" y="156" width="70" height="56" rx="8" fill="{t["card"]}" stroke="{t["edge"]}" stroke-width="2.5"/>'
-             f'<path d="M44,172 H114" stroke="{t["edge"]}" stroke-width="2"/>'
-             f'<circle cx="54" cy="164" r="2.5" fill="{t["ai"]}"/><circle cx="62" cy="164" r="2.5" fill="{t["yl"]}"/><circle cx="70" cy="164" r="2.5" fill="{t["be"]}"/>'
-             f'<path d="M66,186 l8,16 l3,-6 l6,-2 Z" fill="{t["ink"]}"/>'
-             f'<text x="79" y="238" font-family="{MONO}" font-size="15" font-weight="700" fill="{t["muted"]}" text-anchor="middle">user</text></g></g>')
+    # the request: drawn at the user, then carried round the loop; it changes colour on the way back
+    p.append(f'<g transform="translate({X0},{RY})">'
+             f'<circle r="15" fill="{t["main"]}" opacity="0.25"><animate attributeName="fill" values="{t["main"]};{t["be"]}" keyTimes="0;{TURN:.3f}" dur="{DUR}s" calcMode="discrete" repeatCount="indefinite"/></circle>'
+             f'<circle r="8" fill="{t["main"]}" stroke="{t["bg"]}" stroke-width="2.5"><animate attributeName="fill" values="{t["main"]};{t["be"]}" keyTimes="0;{TURN:.3f}" dur="{DUR}s" calcMode="discrete" repeatCount="indefinite"/></circle>'
+             f'<animateMotion path="M0,0 H{XR - X0} V{BY - RY} H0 Z" dur="{DUR}s" repeatCount="indefinite" calcMode="linear"/></g>')
 
-    p.append(node(150, 122, 200, 140, "frontend", "pk", [("nextjs", "Next.js"), ("react", "React")], t, name, 0.35))
-    p.append(node(390, 122, 230, 140, "api", "be", [("fastapi", "FastAPI"), ("spring", "Spring Boot")], t, name, 0.5))
-    p.append(node(660, 122, 130, 140, "queue", "pu", [("rabbitmq", "RabbitMQ")], t, name, 0.65))
-    p.append(node(830, 122, 330, 140, "ai workers", "ai",
-                  [("#LLM", "agents"), ("#RAG", "RAG"), ("#GBM", "LightGBM"), ("opencv", "OpenCV")], t, name, 0.8))
-    p.append(node(40, 352, 310, 130, "written in", "main",
-                  [("python", "Python"), ("java", "Java"), ("ts", "TS"), ("cpp", "C++")], t, name, 0.95, isz=44))
-    p.append(node(390, 352, 770, 130, "data", "yl",
-                  [("postgres", "PostgreSQL"), ("redis", "Redis · cache"), ("#Ch", "ChromaDB · vectors")], t, name, 1.1, isz=44))
+    def lit(x, y, w, h, col, frac):
+        """A ring that flashes when the request reaches this station."""
+        a, c = max(frac - 0.015, 0.001), min(frac + 0.05, 0.999)
+        return (f'<rect x="{x - 6}" y="{y - 6}" width="{w + 12}" height="{h + 12}" rx="18" fill="none" stroke="{col}" stroke-width="3" opacity="0">'
+                f'<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;{a:.3f};{frac:.3f};{c:.3f};1" dur="{DUR}s" repeatCount="indefinite"/></rect>')
 
-    # ship it: a CI/CD line drawn like a branch, with a commit riding along it
-    Y = 572
-    p.append(f'<path d="M60,{Y} H1150" stroke="{t["main"]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1090" stroke-dashoffset="1090">'
-             f'<animate attributeName="stroke-dashoffset" from="1090" to="0" begin="1.2s" dur="1.2s" fill="freeze"/></path>')
-    lw = w_est("ship", 15, mono=True) + 24
-    p.append(f'<rect x="44" y="{Y - 15}" width="{lw:.0f}" height="30" rx="15" fill="{t["main_t"]}" stroke="{t["main"]}" stroke-width="2.5"/>'
-             f'<text x="{44 + lw / 2:.0f}" y="{Y + 5}" font-family="{MONO}" font-size="15" font-weight="700" fill="{t["main"]}" text-anchor="middle">ship</text>')
-    # the commit travels behind the step icons, showing between them
-    p.append(f'<g opacity="0"><set attributeName="opacity" to="1" begin="2.6s"/>'
-             f'<circle r="9" fill="{t["bg"]}" stroke="{t["ai"]}" stroke-width="4"/>'
-             f'<animateMotion path="M140,{Y} H1150" dur="5s" begin="2.6s" repeatCount="indefinite"/></g>')
-    steps = [("#git", "git push"), ("githubactions", "CI tests"), ("docker", "container"),
-             ("azure", "Azure"), ("gcp", "Google Cloud"), ("#▲", "Vercel"), ("#R", "Render")]
-    for i, (ic, nm) in enumerate(steps):
-        cx = 220 + i * 150
-        p.append(pop(1.4 + i * 0.12, dy=8))
-        p.append(f'<rect x="{cx - 22 + 4}" y="{Y - 22 + 4}" width="44" height="44" rx="10" fill="{t["shadow"]}" opacity="0.85"/>')
-        if ic.startswith("#"):
-            p.append(mono_tile(ic[1:], cx - 22, Y - 22, 44, t["main_t"], t["main"], t["edge"]))
-        else:
-            p.append(icon(ic, name, cx - 22, Y - 22, 44))
-            p.append(f'<rect x="{cx - 22}" y="{Y - 22}" width="44" height="44" rx="10" fill="none" stroke="{t["edge"]}" stroke-width="2"/>')
-        p.append(f'<text x="{cx}" y="{Y + 48}" font-family="{SANS}" font-size="16" font-weight="700" fill="{t["ink"]}" text-anchor="middle">{esc(nm)}</text>')
+    S, G, PAD, CH = 38, 8, 12, 64
+    stations = [
+        ("frontend", "pk", 270, [("nextjs", ""), ("react", "")], "Next.js · React"),
+        ("api", "be", 475, [("fastapi", ""), ("spring", "")], "FastAPI · Spring Boot"),
+        ("queue", "pu", 650, [("rabbitmq", "")], "RabbitMQ"),
+        ("ai workers", "ai", 850, [("#LLM", ""), ("#RAG", ""), ("#GBM", ""), ("opencv", "")], "agents · RAG · LightGBM · OpenCV"),
+        ("data", "yl", X1, [("postgres", ""), ("redis", ""), ("#Ch", "")], "Postgres · Redis · Chroma"),
+    ]
+    for i, (tag, key, cx, items, names) in enumerate(stations):
+        col = t[key]
+        iw = len(items) * S + (len(items) - 1) * G
+        cw = iw + 2 * PAD
+        x, y = cx - cw / 2, RY - CH / 2
+        p.append(pop(0.2 + i * 0.12, dy=8))
+        p.append(card(x, y, cw, CH, t))
+        p.append(lit(x, y, cw, CH, col, (cx - X0) / LOOP))
+        for j, (ic, _) in enumerate(items):
+            ix = x + PAD + j * (S + G)
+            if ic.startswith("#"):
+                p.append(mono_tile(ic[1:], ix, RY - S / 2, S, t[key + "_t"], col, t["edge"]))
+            else:
+                p.append(icon(ic, name, ix, RY - S / 2, S))
+        tw = w_est(tag, 13, mono=True) + 20
+        p.append(f'<rect x="{cx - tw / 2:.0f}" y="{y - 12:.0f}" width="{tw:.0f}" height="24" rx="12" fill="{t[key + "_t"]}" stroke="{col}" stroke-width="2"/>'
+                 f'<text x="{cx}" y="{y + 5:.0f}" font-family="{MONO}" font-size="13" font-weight="700" fill="{col}" text-anchor="middle">{esc(tag)}</text>')
+        p.append(f'<text x="{cx}" y="{RY + CH / 2 + 24:.0f}" font-family="{SANS}" font-size="14" font-weight="700" fill="{t["ink"]}" text-anchor="middle">{esc(names)}</text>')
         p.append('</g></g>')
+
+    # you: a small browser window; it lights up when the result arrives back
+    bx, bw, bh = X0 - 30, 60, 46
+    p.append(pop(0.1, dy=8))
+    p.append(f'<rect x="{bx}" y="{RY - bh / 2}" width="{bw}" height="{bh}" rx="8" fill="{t["card"]}" stroke="{t["edge"]}" stroke-width="2.5"/>'
+             f'<path d="M{bx},{RY - bh / 2 + 13} H{bx + bw}" stroke="{t["edge"]}" stroke-width="2"/>'
+             f'<circle cx="{bx + 9}" cy="{RY - bh / 2 + 7}" r="2.3" fill="{t["ai"]}"/><circle cx="{bx + 16}" cy="{RY - bh / 2 + 7}" r="2.3" fill="{t["yl"]}"/><circle cx="{bx + 23}" cy="{RY - bh / 2 + 7}" r="2.3" fill="{t["be"]}"/>'
+             f'<path d="M{X0 - 6},{RY - 4} l8,15 l3,-6 l6,-2 Z" fill="{t["ink"]}"/>')
+    p.append(lit(bx, RY - bh / 2, bw, bh, t["be"], (LOOP - (BY - RY)) / LOOP))
+    p.append(f'<text x="{X0}" y="{RY - bh / 2 - 10:.0f}" font-family="{MONO}" font-size="14" font-weight="700" fill="{t["muted"]}" text-anchor="middle">you</text></g></g>')
     p.append(close_svg(W, H, t))
     return "".join(p)
 

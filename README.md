@@ -14,12 +14,12 @@ I build AI agents and the backends they run on, and I measure whether they work:
 shows a number taken from its own repo.
 
 **Interned at** Cenlub Systems (multi-agent LLM pipeline, −70% manual RFQ work) and FlyRank AI ·
-**Top 19%** of 15,593 at the Goldman Sachs Engineering Hackathon · **600+** LeetCode problems ·
+**600+** LeetCode problems ·
 **Stack:** Python, Java, TypeScript, FastAPI, Spring Boot, PostgreSQL, Next.js, Docker
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/arch-dark.svg">
-  <img src="assets/arch-light.svg" alt="git show main:architecture, how my stack fits together. A user hits a Next.js and React frontend; requests go to FastAPI or Spring Boot APIs; slow work is queued on RabbitMQ; AI workers run LLM agents, RAG, LightGBM and OpenCV; results stream back over SSE. Data in PostgreSQL, Redis and ChromaDB. Written in Python, Java, TypeScript and C++. Shipped with git push, GitHub Actions, Docker, to Azure, Google Cloud, Vercel and Render." width="100%">
+  <img src="assets/arch-light.svg" alt="git show main:architecture, one request end to end. A user hits a Next.js and React frontend, which calls FastAPI or Spring Boot APIs; slow work is queued on RabbitMQ; workers run LLM agents, RAG, LightGBM and OpenCV; data lives in PostgreSQL, Redis and ChromaDB; results stream back to the user over SSE." width="100%">
 </picture>
 
 <picture>
