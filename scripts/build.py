@@ -22,42 +22,6 @@ def link_chip(name, key, t):
             f'<tspan fill="{col}"> ↗</tspan></text></svg>')
 
 
-# ───────────────────────────── impact: git diff --stat ─────────────────────────────
-IMPACT = [
-    ("cenlub/rfq-agents", "−70%", "manual RFQ work", "multi-agent LLM pipeline", "ai", 7),
-    ("cenlub/auditor-agent", "−40%", "manual verification", "agent checks specs first", "ai", 4),
-    ("hackathon/goldman-sachs", "Top 19%", "of 15,593 participants", "Engineering Hackathon", "main", 8),
-    ("leetcode/solutions", "600+", "problems solved", "data structures + algos", "be", 10),
-]
-
-
-def impact(t):
-    W, H = 1200, 320
-    p = [open_svg(W, H, t, "Impact in numbers",
-                  "Cenlub Systems: multi-agent LLM pipeline cut manual RFQ processing by 70%; auditor agent cut manual "
-                  "verification by 40%. Top 19% of 15,593 at the Goldman Sachs Engineering Hackathon. 600+ LeetCode problems solved.")]
-    p.append(prompt(48, 58, "git diff --stat", "what changed when I shipped", t))
-    for i, (path, big, label, sub, key, n) in enumerate(IMPACT):
-        x, y, w, h = 48 + i * 282, 88, 258, 196
-        d = 0.2 + i * 0.18
-        p.append("<g><g>")  # static: the numbers must be readable the moment the image loads
-        p.append(card(x, y, w, h, t))
-        p.append(f'<text x="{x + 20}" y="{y + 32}" font-family="{MONO}" font-size="15" fill="{t["muted"]}">{esc(path)}</text>')
-        p.append(f'<text x="{x + 18}" y="{y + 90}" font-family="{SANS}" font-size="50" font-weight="800" fill="{t[key]}" letter-spacing="-1">{esc(big)}</text>')
-        p.append(f'<text x="{x + 20}" y="{y + 120}" font-family="{SANS}" font-size="18" font-weight="700" fill="{t["ink"]}">{esc(label)}</text>')
-        p.append(f'<text x="{x + 20}" y="{y + 144}" font-family="{SANS}" font-size="16" fill="{t["muted"]}">{esc(sub)}</text>')
-        for k in range(10):
-            sx = x + 20 + k * 21
-            if k < n:
-                p.append(f'<rect x="{sx}" y="{y + 162}" width="16" height="16" rx="4" fill="{t[key]}" opacity="0.15">'
-                         f'<animate attributeName="opacity" from="0.15" to="1" begin="{d + 0.5 + k * 0.08:.2f}s" dur="0.2s" fill="freeze"/></rect>')
-            else:
-                p.append(f'<rect x="{sx}" y="{y + 162}" width="16" height="16" rx="4" fill="{t["grid"]}"/>')
-        p.append('</g></g>')
-    p.append(close_svg(W, H, t))
-    return "".join(p)
-
-
 # ───────────────────────────── how my stack fits together ─────────────────────────────
 def node(x, y, w, h, label, key, items, t, name, delay, isz=48):
     """A system box: tag-style label on its top edge, logos spread across it, names underneath."""
@@ -162,23 +126,23 @@ def architecture(name, t):
 PROJECTS = [
     dict(key="quorum", branch="ai/quorum", col="ai", title="Quorum",
          line="Invoice verification that refuses to guess.",
-         big="−45%", small="human field checks, held-out test", pills=["live demo"],
+         big="−45%", small="human field checks, held-out test (n=326)", pills=["live demo"],
          icons=["nextjs", "fastapi", "postgres", "rabbitmq", "redis"]),
     dict(key="darkstori", branch="ml/darkstori", col="yl", title="Darkstori",
          line="Plans tonight's discounts on near-expiry dark-store stock.",
-         big="−8.6%", small="forecast error vs baseline, real data", pills=["live demo"],
+         big="−8.6%", small="forecast error (WAPE) vs 7-day average", pills=["live demo"],
          icons=["python", "fastapi", "postgres", "redis", "react"]),
     dict(key="minicloud", branch="backend/minicloud", col="be", title="MiniCloud",
          line="A small AWS you run locally: IAM, EC2, S3 and Lambda.",
-         big="282 tests", small="IAM policy checked on every call", pills=["CI on Actions"],
+         big="282 tests", small="IAM policies enforced on every call", pills=["CI on Actions"],
          icons=["java", "spring", "docker", "githubactions"]),
     dict(key="barrierlens", branch="a11y/barrierlens", col="pu", title="BarrierLens",
-         line="Finds keyboard traps on real web pages, with proof.",
-         big="1.00", small="precision, all 4 detectors (19 pages)", pills=["GitHub Action"],
+         line="Tests if a web page works by keyboard alone, with proof.",
+         big="1.00", small="precision, 4 detectors, 19 labelled pages", pills=["GitHub Action"],
          icons=["ts", "nextjs", "postgres", "docker", "githubactions"]),
     dict(key="smarty", branch="ai/smarty", col="pk", title="Smarty",
-         line="Log Indian meals in Hinglish; a calorie coach adapts.",
-         big="94% vs 76%", small="meal parser vs baseline (49 items)", pills=["live demo"],
+         line="Gym trainer and diet planner, built for Indian food.",
+         big="94% vs 76%", small="meal parser vs alias-only baseline, 49 items", pills=["live demo"],
          icons=["react", "ts", "fastapi", "postgres"]),
 ]
 
@@ -345,7 +309,6 @@ if __name__ == "__main__":
     for name, t in THEMES.items():
         for ln, key in LINKS:
             write(f"link-{ln}-{name}.svg", link_chip(ln, key, t))
-        write(f"impact-{name}.svg", impact(t))
         write(f"arch-{name}.svg", architecture(name, t))
         write(f"title-projects-{name}.svg", title_bar("git branch -a", "things I've built", t,
                                                       "Projects: Quorum, Darkstori, MiniCloud, BarrierLens, Smarty"))

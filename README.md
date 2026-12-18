@@ -10,8 +10,8 @@
 </p>
 
 I'm a Computer Science undergrad at Graphic Era University (B.Tech '28) and Lead of GDG on Campus GEU.
-I build AI agents and the backends they run on, and I measure whether they work: every project below
-reports its results against a baseline or a held-out test set.
+I build AI agents and the backends they run on, and I measure whether they work: each project below
+shows a number taken from its own repo.
 
 **Interned at** Cenlub Systems (multi-agent LLM pipeline, −70% manual RFQ work) and FlyRank AI ·
 **Top 19%** of 15,593 at the Goldman Sachs Engineering Hackathon · **600+** LeetCode problems ·
@@ -25,11 +25,6 @@ reports its results against a baseline or a held-out test set.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
   <img src="assets/stack-light.svg" alt="git log --stat: tech I've shipped with, and where. Languages: Python, Java, C++, TypeScript, SQL. AI and ML: LLM agents, RAG, LightGBM, Gemini and Groq, OpenCV. Backend: FastAPI, Spring Boot, RabbitMQ, Flask, REST and SSE. Data: PostgreSQL, Redis, ChromaDB. Cloud and ops: Docker, GitHub Actions, Azure, Google Cloud, Vercel and Render. Frontend: Next.js, React, Leaflet." width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg">
-  <img src="assets/impact-light.svg" alt="git diff --stat. Cenlub Systems: a multi-agent LLM pipeline cut manual RFQ processing by 70%, and an auditor agent cut manual verification by 40%. Top 19% of 15,593 at the Goldman Sachs Engineering Hackathon. 600+ LeetCode problems solved." width="100%">
 </picture>
 
 <picture>
@@ -50,11 +45,11 @@ reports its results against a baseline or a held-out test set.
 </picture></a></p>
 <p><a href="https://github.com/AadityaUniyal/BarrierLens"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/proj-barrierlens-dark.svg">
-  <img src="assets/proj-barrierlens-light.svg" alt="BarrierLens: finds keyboard traps and other keyboard barriers on real web pages in Chromium, with replayable proof. Precision 1.00 for all four detectors on 19 labelled pages. Runs as a GitHub Action. TypeScript, Next.js, PostgreSQL, Docker." width="100%">
+  <img src="assets/proj-barrierlens-light.svg" alt="BarrierLens: tests whether a web page can be used with the keyboard alone, driving real Chromium and reporting keyboard traps and three other barriers with evidence. Precision 1.00 in all four categories on 19 labelled pages. Runs as a GitHub Action. TypeScript, Next.js, PostgreSQL, Docker." width="100%">
 </picture></a></p>
 <p><a href="https://github.com/AadityaUniyal/Fitness_Smarty"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/proj-smarty-dark.svg">
-  <img src="assets/proj-smarty-light.svg" alt="Smarty: log Indian meals in Hinglish and an adaptive calorie coach adjusts your plan. The meal parser picks the right food 94% of the time on 49 test items, against 76% for an alias-only baseline. Live demo at smartyfit.vercel.app. React, TypeScript, FastAPI, PostgreSQL." width="100%">
+  <img src="assets/proj-smarty-light.svg" alt="Smarty: a gym trainer and diet planner built for Indian food, which adjusts workouts and diet from what you lift, eat and weigh, and lets you log meals in Hinglish. The meal parser picks the right food 94% of the time on 49 test items, against 76% for an alias-only baseline. Live demo at smartyfit.vercel.app. React, TypeScript, FastAPI, PostgreSQL." width="100%">
 </picture></a></p>
 
 <p><a href="https://github.com/AadityaUniyal?tab=repositories"><picture>
