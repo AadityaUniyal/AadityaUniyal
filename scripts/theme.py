@@ -79,11 +79,15 @@ def pop(delay, dy=14, dur=0.35):
     """Opens two groups (close with '</g></g>') that fade + slide their content in once.
 
     Delays are halved so nothing stays blank for long when a reader scrolls past quickly.
+    The content is visible by default and the animation hides it only while it runs, so a viewer
+    that doesn't play SVG animation (an app, a link preview) still shows everything.
     """
     delay *= 0.5
-    return (f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="{dur}s" fill="freeze"/>'
-            f'<g><animateTransform attributeName="transform" type="translate" from="0 {dy}" to="0 0" begin="{delay:.2f}s" '
-            f'dur="{dur}s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1"/>')
+    total = delay + dur
+    k = f"{delay / total:.3f}"
+    timing = f'keyTimes="0;{k};1" dur="{total:.2f}s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.2 0.8 0.2 1"'
+    return (f'<g><animate attributeName="opacity" values="0;0;1" {timing}/>'
+            f'<g><animateTransform attributeName="transform" type="translate" values="0 {dy};0 {dy};0 0" {timing}/>')
 
 
 def data_uri(path, mime):
